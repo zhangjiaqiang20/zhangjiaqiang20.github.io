@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiaqiang Zhang | Robotics &amp; Intelligent Control</title>
+  <meta name="description" content="Academic homepage of Jiaqiang Zhang at Shanghai University. Research on robotic arm trajectory planning, reinforcement learning, and mobile robot path planning.">
+  <meta name="author" content="Jiaqiang Zhang">
+  <meta name="theme-color" content="#0c2025">
+  <link rel="canonical" href="https://zhangjiaqiang20.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jiaqiang Zhang | Robotics &amp; Intelligent Control">
+  <meta property="og:description" content="Robotic arm trajectory planning, reinforcement learning, and intelligent robotics at Shanghai University.">
+  <meta property="og:url" content="https://zhangjiaqiang20.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c2025'/%3E%3Cpath d='M14 49V15h9c8 0 13 4 13 11 0 5-2.6 9-7.2 10.6L38 49h-8.5L22 37.8V49h-8zm8-19h1.4c3.6 0 5.6-1.5 5.6-4.3 0-2.9-2-4.3-5.6-4.3H22V30z' fill='%23f3d9a4'/%3E%3Cpath d='M43 49V15h8v34h-8z' fill='%2348c7a8'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jiaqiang Zhang",
+    "alternateName": "张佳强",
+    "url": "https://zhangjiaqiang20.github.io/",
+    "email": "mailto:zzhangjiaqianga@gmail.com",
+    "affiliation": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Shanghai University",
+        "department": "School of Mechatronic Engineering and Automation"
+      },
+      {
+        "@type": "Organization",
+        "name": "Institute of Special Humanoid Robotics, Shanghai University"
+      }
+    ],
+    "sameAs": [
+      "https://github.com/zhangjiaqiang20"
+    ],
+    "knowsAbout": [
+      "Robotic arm trajectory planning",
+      "Deep reinforcement learning",
+      "Mobile robot path planning",
+      "Q-learning",
+      "LSTM"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #0c2025;
+      --ink-soft: #2d4148;
+      --paper: #f7f4ed;
+      --paper-deep: #efe9dc;
+      --white: #ffffff;
+      --teal: #0c6f77;
+      --teal-soft: #3aa899;
+      --gold: #e0b66d;
+      --gold-light: #f6e4bf;
+      --line: rgba(12, 32, 37, 0.12);
+      --line-light: rgba(255, 255, 255, 0.16);
+      --shadow: 0 18px 50px rgba(12, 32, 37, 0.10);
+      --shadow-soft: 0 8px 28px rgba(12, 32, 37, 0.07);
+      --radius: 26px;
+      --max: 1140px;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      --sans: "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--teal); }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--white);
+      transform: translateY(-160%);
+      transition: transform 0.2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 237, 0.88);
+      border-bottom: 1px solid transparent;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(247, 244, 237, 0.97);
+      border-bottom-color: var(--line);
+    }
+    .nav {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    .brand:hover { color: var(--ink); }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-text small {
+      display: block;
+      margin-top: -4px;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 0.9rem;
+      font-weight: 550;
+    }
+    .nav-links a {
+      position: relative;
+      padding: 6px 0;
+      color: var(--ink-soft);
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--teal-soft);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .nav-toggle span,
+    .nav-toggle::before,
+    .nav-toggle::after {
+      content: "";
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      margin: 3px auto;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 24px 112px;
+      background:
+        radial-gradient(900px 520px at 78% 24%, rgba(58, 168, 153, 0.22), transparent 68%),
+        radial-gradient(720px 440px at 8% 100%, rgba(224, 182, 109, 0.12), transparent 70%),
+        linear-gradient(135deg, #091a1e 0%, #0b252a 48%, #0e3035 100%);
+      color: #f3efe4;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.7), transparent 74%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.7), transparent 74%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      right: -170px;
+      top: -210px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 60px rgba(255, 255, 255, 0.025),
+        0 0 0 120px rgba(255, 255, 255, 0.018);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+      gap: 62px;
+      align-items: center;
+    }
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 650;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 7.5vw, 6rem);
+      font-weight: 600;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .native-name {
+      margin: 16px 0 0;
+      color: rgba(243, 239, 228, 0.72);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.24em;
+    }
+    .lead {
+      max-width: 620px;
+      margin: 26px 0 0;
+      color: rgba(243, 239, 228, 0.88);
+      font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+      line-height: 1.65;
+    }
+    .hero-affiliations {
+      display: grid;
+      gap: 4px;
+      margin: 30px 0 0;
+      color: rgba(243, 239, 228, 0.74);
+      font-size: 0.92rem;
+    }
+    .hero-affiliations strong {
+      color: #f3efe4;
+      font-weight: 600;
+    }
+    .zh-line {
+      margin: 20px 0 0;
+      color: rgba(243, 239, 228, 0.66);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+    .btn-primary {
+      background: var(--gold-light);
+      color: #17272b;
+    }
+    .btn-primary:hover { background: #fbeccd; color: #17272b; }
+    .btn-outline {
+      border-color: rgba(243, 239, 228, 0.34);
+      color: #f3efe4;
+    }
+    .btn-outline:hover { border-color: rgba(243, 239, 228, 0.7); background: rgba(255, 255, 255, 0.07); color: #fff; }
+    .hero-art {
+      position: relative;
+      min-width: 0;
+    }
+    .art-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      border-radius: 32px;
+      padding: 22px 22px 18px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.26);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: rise 0.9s 0.12s both cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .art-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(180deg, #000, transparent 82%);
+      -webkit-mask-image: linear-gradient(180deg, #000, transparent 82%);
+      pointer-events: none;
+    }
+    .art-label {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: rgba(243, 239, 228, 0.65);
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .art-label span:last-child { color: var(--gold); }
+    .art-svg {
+      position: relative;
+      z-index: 1;
+      margin: 14px 0 2px;
+    }
+    .route {
+      fill: none;
+      stroke: url(#routeGradient);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-dasharray: 12 9;
+      animation: dash 26s linear infinite;
+    }
+    .route-ghost {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 1;
+      stroke-dasharray: 2 8;
+    }
+    .node { fill: var(--gold-light); }
+    .node-core { fill: #fff8e7; }
+    .art-caption {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 4px;
+    }
+    .art-caption span {
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: rgba(243, 239, 228, 0.7);
+      font-size: 0.67rem;
+      letter-spacing: 0.04em;
+    }
+    .hero-copy { animation: rise 0.8s both cubic-bezier(0.2, 0.7, 0.2, 1); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dash { to { stroke-dashoffset: -220; } }
+
+    .section { padding: 100px 24px; }
+    .section-inner { width: min(var(--max), 100%); margin: 0 auto; }
+    .section-kicker {
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+    .section h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 4.6vw, 3.55rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+    .section-intro {
+      max-width: 720px;
+      margin: 18px 0 0;
+      color: var(--ink-soft);
+      font-size: 1.04rem;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(290px, 0.78fr);
+      gap: 60px;
+      align-items: start;
+      margin-top: 42px;
+    }
+    .about-copy p { margin: 0 0 18px; color: var(--ink-soft); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { color: var(--ink); font-weight: 650; }
+    .zh-about {
+      padding-left: 16px;
+      border-left: 2px solid var(--gold);
+      color: var(--ink-soft);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 0.9rem;
+    }
+    .profile-card {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.56);
+      box-shadow: var(--shadow-soft);
+    }
+    .profile-card h3 {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--teal);
+    }
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink-soft);
+      font-size: 0.69rem;
+      line-height: 1.35;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tag {
+      padding: 7px 11px;
+      border: 1px solid rgba(12, 111, 119, 0.18);
+      border-radius: 999px;
+      background: rgba(12, 111, 119, 0.055);
+      color: #0a5e65;
+      font-size: 0.77rem;
+      font-weight: 560;
+    }
+
+    .publications { background: var(--paper-deep); }
+    .publication-list {
+      display: grid;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .pub-card {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 28px;
+      padding: 30px 32px 30px 26px;
+      border: 1px solid rgba(12, 32, 37, 0.09);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 5px 18px rgba(12, 32, 37, 0.035);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .pub-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(12, 111, 119, 0.22);
+      box-shadow: var(--shadow);
+    }
+    .pub-year {
+      padding-top: 3px;
+      color: var(--teal);
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .pub-year small {
+      display: block;
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .pub-content { min-width: 0; }
+    .pub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .chip-sci { background: var(--ink); color: var(--gold-light); }
+    .chip-first { background: rgba(224, 182, 109, 0.28); color: #69501e; }
+    .pub-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.32rem, 2.1vw, 1.62rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.012em;
+    }
+    .pub-authors {
+      margin: 12px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.87rem;
+      line-height: 1.6;
+    }
+    .pub-authors strong { color: var(--ink); font-weight: 700; }
+    .pub-journal {
+      margin: 9px 0 0;
+      color: var(--ink-soft);
+      font-size: 0.87rem;
+    }
+    .pub-journal em { color: var(--ink); font-style: italic; }
+    .pub-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .doi {
+      color: var(--ink-soft);
+      font-size: 0.74rem;
+      letter-spacing: 0.01em;
+      overflow-wrap: anywhere;
+    }
+    .pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border: 1px solid rgba(12, 111, 119, 0.28);
+      border-radius: 999px;
+      color: var(--teal);
+      font-size: 0.79rem;
+      font-weight: 650;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .pub-link:hover { background: var(--teal); color: var(--white); }
+    .pub-link svg { width: 14px; height: 14px; }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 24px 88px;
+      background: var(--ink);
+      color: #f3efe4;
+    }
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 80%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 80%);
+      pointer-events: none;
+    }
+    .contact-inner { position: relative; z-index: 1; }
+    .contact .section-kicker { color: var(--teal-soft); }
+    .contact h2 { color: #f3efe4; }
+    .contact-intro { max-width: 650px; margin: 18px 0 0; color: rgba(243, 239, 228, 0.72); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .contact-card:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+    .contact-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(224, 182, 109, 0.16);
+      color: var(--gold-light);
+    }
+    .contact-icon svg { width: 21px; height: 21px; }
+    .contact-card small {
+      display: block;
+      margin-bottom: 3px;
+      color: rgba(243, 239, 228, 0.58);
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .contact-card strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .contact-email-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .copy-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(243, 239, 228, 0.8);
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .copy-email:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .copy-email svg { width: 15px; height: 15px; }
+    .copy-status { min-height: 1.4em; color: var(--gold); font-size: 0.78rem; }
+
+    .footer {
+      padding: 22px 24px;
+      background: #091a1e;
+      color: rgba(243, 239, 228, 0.54);
+      font-size: 0.78rem;
+    }
+    .footer-inner {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer a { color: rgba(243, 239, 228, 0.8); }
+    .footer a:hover { color: var(--gold-light); }
+
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(247, 244, 237, 0.94);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .back-to-top.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--white); color: var(--teal); }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-art { max-width: 520px; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .profile-card { max-width: 620px; }
+    }
+
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 78px; }
+      .nav { min-height: 68px; }
+      .brand-text small { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 20px;
+        left: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 252, 245, 0.98);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 11px 12px; border-radius: 10px; }
+      .nav-links a:hover { background: var(--paper-deep); }
+      .nav-links a::after { display: none; }
+      .hero { padding: 64px 20px 80px; }
+      .hero h1 { font-size: clamp(3.1rem, 15vw, 4.8rem); }
+      .lead { font-size: 1rem; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .section { padding: 74px 20px; }
+      .pub-card { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
+      .pub-year { display: flex; align-items: baseline; gap: 10px; }
+      .pub-year small { margin-top: 0; }
+      .contact { padding: 74px 20px 68px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+      .back-to-top { right: 16px; bottom: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .stats { grid-template-columns: 1fr; gap: 16px; }
+      .stat { display: flex; align-items: baseline; gap: 10px; }
+      .stat strong { font-size: 1.7rem; }
+      .stat span { margin-top: 0; }
+      .art-card { padding: 16px 16px 14px; border-radius: 24px; }
+      .art-label { font-size: 0.6rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Jiaqiang Zhang home">
+        <span class="brand-mark">JZ</span>
+        <span class="brand-text">
+          Jiaqiang Zhang
+          <small>Robotics &amp; Intelligent Control</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-menu" aria-expanded="false"></button>
+      <div class="nav-links" id="primary-menu">
+        <a href="#about">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/zhangjiaqiang20" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Shanghai University · Intelligent Robotics</p>
+          <h1>Jiaqiang Zhang</h1>
+          <p class="native-name" lang="zh-CN">张佳强</p>
+          <p class="lead">
+            Advancing intelligent trajectory planning for robotic manipulators and mobile robots through reinforcement learning.
+          </p>
+          <p class="hero-affiliations">
+            <span><strong>School of Mechatronic Engineering and Automation</strong>, Shanghai University</span>
+            <span><strong>Institute of Special Humanoid Robotics</strong>, Shanghai University</span>
+          </p>
+          <p class="zh-line" lang="zh-CN">研究方向：机械臂轨迹规划 · 强化学习 · 智能机器人</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:zzhangjiaqianga@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              Email me
+            </a>
+            <a class="btn btn-outline" href="#publications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12H7.5A2.5 2.5 0 0 1 5 16.5z"/><path d="M5 16.5A2.5 2.5 0 0 1 7.5 14H19"/></svg>
+              Publications
+            </a>
+            <a class="btn btn-outline" href="https://github.com/zhangjiaqiang20" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.3 11.3 0 0 0 .7 12a11.3 11.3 0 0 0 7.7 10.75c.56.1.77-.24.77-.55v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.5-.29-5.14-1.25-5.14-5.58 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15A10.8 10.8 0 0 1 12 5.95c.96 0 1.92.13 2.82.38 2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.29-5.15 5.57.4.35.76 1.03.76 2.08v3.08c0 .31.2.65.78.55A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-card">
+            <div class="art-label"><span>Research focus</span><span>Trajectory planning</span></div>
+            <svg class="art-svg" viewBox="0 0 520 410" aria-hidden="true">
+              <defs>
+                <linearGradient id="routeGradient" x1="80" y1="320" x2="440" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#3aa899"/>
+                  <stop offset="0.55" stop-color="#e0b66d"/>
+                  <stop offset="1" stop-color="#f6e4bf"/>
+                </linearGradient>
+                <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#f6e4bf" stop-opacity="0.36"/>
+                  <stop offset="1" stop-color="#f6e4bf" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g stroke="rgba(255,255,255,.08)" stroke-width="1">
+                <path d="M0 82h520M0 164h520M0 246h520M0 328h520"/>
+                <path d="M104 0v410M208 0v410M312 0v410M416 0v410"/>
+              </g>
+              <path class="route-ghost" d="M76 326C126 214 180 164 251 236S388 325 444 102"/>
+              <path class="route" d="M76 326C126 214 180 164 251 236S388 325 444 102"/>
+              <circle cx="76" cy="326" r="42" fill="url(#nodeGlow)"/>
+              <circle cx="444" cy="102" r="46" fill="url(#nodeGlow)"/>
+              <circle class="node" cx="76" cy="326" r="8"/>
+              <circle class="node-core" cx="76" cy="326" r="3"/>
+              <circle class="node" cx="444" cy="102" r="8"/>
+              <circle class="node-core" cx="444" cy="102" r="3"/>
+              <g fill="rgba(243,239,228,.72)" font-family="Segoe UI, sans-serif" font-size="11" letter-spacing="1.8">
+                <text x="60" y="372">START</text>
+                <text x="424" y="80">GOAL</text>
+              </g>
+              <g font-family="Segoe UI, sans-serif">
+                <text x="64" y="54" fill="rgba(243,239,228,.44)" font-size="10" letter-spacing="2">PATH / TRAJECTORY</text>
+                <text x="64" y="78" fill="rgba(243,239,228,.82)" font-size="17" font-weight="600">From data to motion</text>
+              </g>
+              <g transform="translate(295 258)">
+                <rect width="174" height="72" rx="14" fill="rgba(9,26,30,.56)" stroke="rgba(255,255,255,.14)"/>
+                <circle cx="24" cy="28" r="4" fill="#3aa899"/>
+                <text x="38" y="32" fill="rgba(243,239,228,.8)" font-family="Segoe UI, sans-serif" font-size="11">CNN-DQN</text>
+                <circle cx="24" cy="49" r="4" fill="#e0b66d"/>
+                <text x="38" y="53" fill="rgba(243,239,228,.8)" font-family="Segoe UI, sans-serif" font-size="11">Q-learning · LSTM</text>
+              </g>
+            </svg>
+            <div class="art-caption">
+              <span>Robotic arms</span>
+              <span>Mobile robots</span>
+              <span>Deep RL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner">
+        <p class="section-kicker">About</p>
+        <h2>Intelligent motion, from learning to planning.</h2>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I am affiliated with the <strong>School of Mechatronic Engineering and Automation</strong> and the
+              <strong>Institute of Special Humanoid Robotics</strong> at <strong>Shanghai University</strong>. My research
+              focuses on intelligent trajectory planning for robotic manipulators and mobile robots.
+            </p>
+            <p>
+              My work explores how reinforcement learning and data-driven modeling—including deep Q-networks,
+              improved Q-learning, and LSTM-based sequence models—can make robot motion more efficient, smooth,
+              and adaptive. I have published two first-author SCI journal articles in <em>Intelligent Service Robotics</em>.
+            </p>
+            <p class="zh-about" lang="zh-CN">
+              研究方向：机械臂轨迹规划、移动机器人路径规划，以及强化学习在智能机器人运动规划中的应用。
+            </p>
+          </div>
+          <aside class="profile-card" aria-label="Research profile">
+            <h3>Research profile</h3>
+            <div class="stats">
+              <div class="stat"><strong>2</strong><span>SCI journal<br>articles</span></div>
+              <div class="stat"><strong>2</strong><span>first-author<br>papers</span></div>
+            </div>
+            <ul class="tag-list" aria-label="Research interests">
+              <li class="tag">Robotic arm trajectory planning</li>
+              <li class="tag">Deep reinforcement learning</li>
+              <li class="tag">Mobile robot path planning</li>
+              <li class="tag">CNN-DQN</li>
+              <li class="tag">Q-learning</li>
+              <li class="tag">LSTM</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section publications" id="publications">
+      <div class="section-inner">
+        <p class="section-kicker">Publications</p>
+        <h2>First-author SCI journal articles</h2>
+        <p class="section-intro">
+          Selected publications in <em>Intelligent Service Robotics</em>. Each entry links to the official DOI record.
+        </p>
+        <div class="publication-list">
+          <article class="pub-card">
+            <div class="pub-year">2025<small>Journal article</small></div>
+            <div class="pub-content">
+              <div class="pub-badges">
+                <span class="chip chip-sci">SCI</span>
+                <span class="chip chip-first">First author</span>
+              </div>
+              <h3 class="pub-title">
+                Convolutional neural network-based deep Q-network (CNN-DQN) path planning method for mobile robots
+              </h3>
+              <p class="pub-authors">
+                <strong>Jiaqiang Zhang</strong>, Huiqing Chen, Haoqiang Sun, Hongzhen Xu, Tianxiang Yan
+              </p>
+              <p class="pub-journal">
+                <em>Intelligent Service Robotics</em>, 18(5), 929–950.
+              </p>
+              <div class="pub-footer">
+                <code class="doi">DOI: 10.1007/s11370-025-00613-1</code>
+                <a class="pub-link" href="https://doi.org/10.1007/s11370-025-00613-1" target="_blank" rel="noopener">
+                  Read paper
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-year">2026<small>Journal article</small></div>
+            <div class="pub-content">
+              <div class="pub-badges">
+                <span class="chip chip-sci">SCI</span>
+                <span class="chip chip-first">First author</span>
+              </div>
+              <h3 class="pub-title">
+                Intelligent robotic arm trajectory planning using improved classical Q-learning and LSTM
+              </h3>
+              <p class="pub-authors">
+                <strong>Jiaqiang Zhang</strong>, Huiqing Chen, Yixiong Wang, Hongzhen Xu, Tianxiang Yan
+              </p>
+              <p class="pub-journal">
+                <em>Intelligent Service Robotics</em>, 19(1), Article 17.
+              </p>
+              <div class="pub-footer">
+                <code class="doi">DOI: 10.1007/s11370-025-00671-5</code>
+                <a class="pub-link" href="https://doi.org/10.1007/s11370-025-00671-5" target="_blank" rel="noopener">
+                  Read paper
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-inner contact-inner">
+        <p class="section-kicker">Contact</p>
+        <h2>Let’s connect.</h2>
+        <p class="contact-intro">
+          For research discussions, collaboration, or questions about my work, feel free to reach out by email.
+        </p>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:zzhangjiaqianga@gmail.com">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            </span>
+            <span><small>Email</small><strong>zzhangjiaqianga@gmail.com</strong></span>
+          </a>
+          <a class="contact-card" href="https://github.com/zhangjiaqiang20" target="_blank" rel="noopener">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.3 11.3 0 0 0 .7 12a11.3 11.3 0 0 0 7.7 10.75c.56.1.77-.24.77-.55v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.5-.29-5.14-1.25-5.14-5.58 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15A10.8 10.8 0 0 1 12 5.95c.96 0 1.92.13 2.82.38 2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.29-5.15 5.57.4.35.76 1.03.76 2.08v3.08c0 .31.2.65.78.55A11.3 11.3 0 0 0 23.3 12 11.3 11.3 0 0 0 12 .7Z"/></svg>
+            </span>
+            <span><small>GitHub</small><strong>github.com/zhangjiaqiang20</strong></span>
+          </a>
+        </div>
+        <div class="contact-email-row">
+          <button class="copy-email" type="button" data-email="zzhangjiaqianga@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            Copy email address
+          </button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© <span id="year">2026</span> Jiaqiang Zhang. All rights reserved.</span>
+      <span>Academic homepage · <a href="https://github.com/zhangjiaqiang20" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      var toggle = document.querySelector(".nav-toggle");
+      var menu = document.getElementById("primary-menu");
+      var topButton = document.querySelector(".back-to-top");
+      var copyButton = document.querySelector(".copy-email");
+      var copyStatus = document.getElementById("copy-status");
+      var year = document.getElementById("year");
+
+      function closeMenu() {
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation menu");
+      }
+
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      toggle.addEventListener("click", function () {
+        var open = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      });
+
+      menu.addEventListener("click", function (event) {
+        if (event.target.closest("a")) closeMenu();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeMenu();
+      });
+
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+        topButton.classList.toggle("is-visible", window.scrollY > 640);
+      }, { passive: true });
+
+      topButton.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      copyButton.addEventListener("click", function () {
+        var email = copyButton.getAttribute("data-email");
+        function done() {
+          copyStatus.textContent = "Copied to clipboard.";
+          window.setTimeout(function () { copyStatus.textContent = ""; }, 2600);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(done, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var input = document.createElement("textarea");
+          input.value = email;
+          input.setAttribute("readonly", "");
+          input.style.position = "fixed";
+          input.style.opacity = "0";
+          document.body.appendChild(input);
+          input.select();
+          try { document.execCommand("copy"); done(); } catch (error) { copyStatus.textContent = email; }
+          document.body.removeChild(input);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
